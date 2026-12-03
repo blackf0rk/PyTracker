@@ -70,6 +70,8 @@ keeps running with --every. It only needs Python 3.8 or later.
 python3 make_json.py /path/to/tracker/folder --every 5
 ```
 
+To run its tests: `python3 -m unittest test_make_json`
+
 The feed never includes an IP address or port. Each game is rebuilt from a list of allowed fields,
 and anything in a game or team name shaped like an IPv4 address is dropped.
 
