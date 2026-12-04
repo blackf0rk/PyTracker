@@ -98,7 +98,7 @@ class MakeJsonTest(unittest.TestCase):
                        allow_colors=1, alt_colors=1, player0color=6,
                        player1connected=0)
         team = game(12, '198.51.100.9', 42425, ['dave', 'erin'], mode=1,
-                    team_vector=2, team0_kills=7, team1_kills=4)
+                    team_vector=2, team0_kills=7, team1_kills=4, flags=1)
         peer = game(13, '192.0.2.44', 42426, [], detailed=0, start_time=0)
         unconfirmed = game(14, '192.0.2.45', 42427, ['frank'], confirmed=0)
         self.run_make_json({'a:1': anarchy, 'b:2': team, 'c:3': peer, 'd:4': unconfirmed})
@@ -111,6 +111,7 @@ class MakeJsonTest(unittest.TestCase):
         a = feed['games']['11']
         self.assertEqual((a['game_id'], a['game'], a['level_time'], a['kill_goal']),
                          (11, 'D1', 125, 20))
+        self.assertEqual((a['num_players'], a['max_players'], a['joinable']), (3, 8, True))
         self.assertFalse(a['team_game'])
         self.assertIsNone(a['teams'])
         self.assertEqual([p['name'] for p in a['players']], ['alpha', 'bravo', 'carol'])
@@ -120,6 +121,7 @@ class MakeJsonTest(unittest.TestCase):
         self.assertEqual(a['players'][2]['kill_table'], [20, 21, 22])
 
         t = feed['games']['12']
+        self.assertFalse(t['joinable'])
         self.assertTrue(t['team_game'])
         self.assertEqual(t['teams'], [{'name': 'Blue', 'kills': 7},
                                       {'name': 'Red', 'kills': 4}])
@@ -128,6 +130,7 @@ class MakeJsonTest(unittest.TestCase):
 
         p = feed['games']['13']
         self.assertEqual((p['players'], p['level_time'], p['start_time']), ([], None, None))
+        self.assertEqual((p['num_players'], p['max_players']), (0, 8))
 
     def test_archive(self):
         now = time.time()

@@ -64,6 +64,15 @@ def feed_game(game):
     team_game = game.get('mode') in (1, 4, 6)
     start_time = game.get('start_time')
 
+    # as the tracker page says it (my_determine_joinable): Open while starting,
+    # otherwise open unless the host closed it or refuses players
+    if game.get('status') == 4:
+        joinable = True
+    elif 'flags' in game and 'refuse_players' in game:
+        joinable = (game['flags'] & 1) == 0 and game['refuse_players'] == 0
+    else:
+        joinable = None
+
     feed = {'game_id': int(game['game_id']),
             'game': 'D{0}'.format(int(game['version'])),
             'game_name': feed_text(game.get('netgame_name', '')),
@@ -73,6 +82,9 @@ def feed_game(game):
             'level_time': None,
             'mode': game.get('mode'),
             'status': game.get('status'),
+            'num_players': game.get('players'),
+            'max_players': game.get('max_players'),
+            'joinable': joinable,
             'kill_goal': game.get('kill_goal'),
             'team_game': team_game,
             'teams': None,

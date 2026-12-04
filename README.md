@@ -88,6 +88,9 @@ level_time     host's level time in seconds (the game only updates it when someo
 mode           0 Anarchy, 1 Team Anarchy, 2 Robot Anarchy, 3 Cooperative,
                4 Capture the Flag, 5 Hoard, 6 Team Hoard, 7 Bounty
 status         0 Menu, 1 Playing, 2 Browsing, 3 Waiting, 4 Starting, 5 End Level
+num_players    players in the game
+max_players    most players the game takes
+joinable       true when open to join, false when closed or refusing players
 kill_goal      kill goal, 0 for none
 team_game      true for team games
 teams          team games: [{"name", "kills"}, ...] for teams 0 and 1, otherwise null
